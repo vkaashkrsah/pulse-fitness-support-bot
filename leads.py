@@ -35,3 +35,18 @@ def extract_phone(message):
         if (mobile or landline) and digits not in BUSINESS_NUMBERS:
             found = digits  # keep the last one, in case of a correction
     return found
+
+
+
+# Spellings seen in English, Devanagari and romanized Nepali.
+BRANCHES = {
+    "Thamel": r"th?ame?l|ठमेल|थमेल",
+    "Baluwatar": r"balu\s*[wv]a?ta+r|बालु[वव]ाटार|बालुवाटर",
+    "Jhamsikhel": r"jh?a[mn]si\s*khel|झम्सिखेल|झाम्सिखेल|झम्सीखेल",
+}
+
+
+def extract_branch(message):
+    """Return the branch the customer names, or None if none or more than one."""
+    found = [name for name, pattern in BRANCHES.items() if re.search(pattern, message, re.IGNORECASE)]
+    return found[0] if len(found) == 1 else None
