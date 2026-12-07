@@ -1,4 +1,4 @@
-"""Lead capture with plain rules: no model calls."""
+# Lead capture with plain rules: no model calls.
 import re
 
 BUSINESS_NUMBERS = {"014512300", "9801122334"}
@@ -50,3 +50,34 @@ def extract_branch(message):
     """Return the branch the customer names, or None if none or more than one."""
     found = [name for name, pattern in BRANCHES.items() if re.search(pattern, message, re.IGNORECASE)]
     return found[0] if len(found) == 1 else None
+
+
+
+# A name is captured only after a clear introduction. Missing beats guessing.
+NAME_WORD = r"[A-Z][a-z]+"
+NEPALI_WORD = r"[\u0900-\u0963\u0971-\u097F]+"
+NAME_PATTERNS = [
+    rf"(?i:my name is|mero na+m|this is)\s+({NAME_WORD}(?:\s+{NAME_WORD})?)",
+    rf"(?i:i am|i'm|i’m)\s+({NAME_WORD}(?:\s+{NAME_WORD})?)",
+    rf"मेरो नाम\s+({NEPALI_WORD}(?:\s+{NEPALI_WORD})??)\s*(?:हो|।|,|$)",
+    rf"(?<![\u0900-\u097F])म\s+({NEPALI_WORD}(?:\s+{NEPALI_WORD})??)\s+हुँ",
+    rf"(?i:\bma)\s+({NAME_WORD}(?:\s+{NAME_WORD})?)\s+(?i:ho|hu|hun)\b",
+]
+NOT_NAMES = {"Interested", "Looking", "Not", "Here", "Thamel", "Baluwatar", "Jhamsikhel"}
+
+
+def extract_name(message):
+    """Return the name the customer introduces themselves with, or None."""
+    for pattern in NAME_PATTERNS:
+        match = re.search(pattern, message)
+        if match and match.group(1).split()[0] not in NOT_NAMES:
+            return match.group(1)
+    return None
+
+
+def extract_leads(message):
+    return {
+        "name": extract_name(message),
+        "phone": extract_phone(message),
+        "preferred_branch": extract_branch(message),
+    }
