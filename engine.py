@@ -58,11 +58,11 @@ def call_model(system, user):
         return text.strip(), r.usage.input_tokens, r.usage.output_tokens
     from openai import OpenAI  # also works with OpenAI-compatible services via OPENAI_BASE_URL
 
-    r = OpenAI().chat.completions.create(
+    r = OpenAI(max_retries=10).chat.completions.create(
         model=model,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
     )
-    return r.choices[0].message.content.strip(), r.usage.prompt_tokens, r.usage.completion_tokens
+    return (r.choices[0].message.content or "").strip(), r.usage.prompt_tokens, r.usage.completion_tokens
 
 
 def handle(index, message, history, mock=False):
@@ -107,6 +107,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--pause", type=float, default=0)
     ap.add_argument("--out", default="results/engine_outputs.jsonl")
     args = ap.parse_args()
 
@@ -118,6 +119,7 @@ def main():
     calls = 0
     with open(args.out, "w", encoding="utf-8") as out:
         for row in rows:
+            time.sleep(args.pause)
             result = handle(index, row["message"], row.get("history") or [], args.mock)
             calls += result["provider_calls"]
             out.write(json.dumps({"id": row["id"], **result}, ensure_ascii=False) + "\n")
