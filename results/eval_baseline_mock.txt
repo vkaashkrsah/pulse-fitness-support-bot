@@ -1,0 +1,18 @@
+messages scored: 60 of 60
+
+Lead fields
+  name              precision n/a (0/0)        recall 0.0% (0/7)
+  phone             precision n/a (0/0)        recall 0.0% (0/8)
+  preferred_branch  precision n/a (0/0)        recall 0.0% (0/14)
+
+Refusals (phrase match)
+  correct refusal rate: 0.0% (0/13)
+  wrong refusal rate  : 0.0% (0/47)
+
+Script match: 63.6% (35/55)
+Groundedness (numbers only): n/a (0/0)
+
+Latency: mean 0.001s, p95 0.001s
+Calls  : 240 total, 4.00 per message
+Tokens : 76829 total, 1280 per message
+Per-step tokens and cost: not recorded in this file
