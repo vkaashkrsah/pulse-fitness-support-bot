@@ -1,0 +1,19 @@
+messages scored: 60 of 60
+
+Lead fields
+  name              precision 100.0% (7/7)     recall 100.0% (7/7)
+  phone             precision 100.0% (7/7)     recall 87.5% (7/8)
+  preferred_branch  precision 100.0% (14/14)   recall 100.0% (14/14)
+
+Refusals (phrase match)
+  correct refusal rate: 69.2% (9/13)
+  wrong refusal rate  : 8.5% (4/47)
+
+Script match: 89.1% (49/55)
+Groundedness (numbers only): 85.7% (18/21)
+
+Latency: mean 1.080s, p95 2.722s
+Calls  : 54 total, 0.90 per message
+Tokens : 63369 total, 1056 per message
+  reply        63369 tokens, $0.02419
+Cost   : $0.02419 total, $0.000403 per message
